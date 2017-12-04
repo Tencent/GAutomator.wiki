@@ -6,7 +6,7 @@
 ## 1.1 录制记录
 GAutomator记录的一次touch事件的数据格式如下所示,因为多点触控，所以同一时刻可能会存在多个touch事件：
 
-![录制记录信息](http://km.oa.com/files/photos/pictures/201708/1502160428_27_w1043_h161.jpg)
+![录制记录信息](images/record_data_format.jpg)
 传输的json数据如下所示：
 ```json
 {
@@ -28,7 +28,7 @@ GAutomator记录的一次touch事件的数据格式如下所示,因为多点触�
 
 ## 1.2 录制过程
 录制过程无非是拦截touch事件，获取录制记录对应的数据的过程。录制过程如下所示：
-![录制过程](http://km.oa.com/files/photos/pictures/201708/1502160437_57_w1133_h969.jpg)
+![录制过程](images/record_process.jpg)
 1.	拉起游戏开启录制功能后，等待用户操作游戏。触摸到手机屏幕后，即产生一个输入事件
 2.	判断输入事件阶段（begin、move、up），如果是Begin，查找操作的对应控件。
 3.	合并触屏操作，begin、move、up，begin事件与up事件间隔在200ms以内且begin、move、up的坐标均在50pix以内的合并为一个click事件。begin、move、up，begin事件与up事件间隔大于200ms且begin、move、up的坐标均在50pix以内的合并为一个press事件。其他的，采样move合并为一个swipe事件。(该部分工具目前交由PC端完成)
@@ -87,10 +87,10 @@ if __name__ == '__main__':
 # 2 回放
 根据录制内容进行回放可以有很多种算法，这里讲述其中一种方法。主要利用GAutomator提供的get_touchable_elements_bound接口，获取当前游戏界面的场景名称，可操作控件来选择放回内容。
 录制记录的touch时间中包含，deltatime游戏开始到现在的时长，touch事件只包括down与up。录制的记录较为原子，所以在回放之前可以对这部分录制记录进行预处理，进行转换（event.py中的RecorderParser）
-![回放处理](http://km.oa.com/files/photos/pictures/201708/1502160450_18_w1737_h789.jpg)
+![回放处理](images/play_process.jpg)
 
 回放过程。获取当前游戏的包名、场景名称、可操作控件集合，根据一定的策略进行回放操作。以往的回放只根据录制的操作序列，该算法以最优匹配作为回放策略，能够极大概率**跳过弹出框等异常情况**继续执行回放操作。回放的策略如下图所示,相关代码(play_back.py,decision_tree.py)：
-![回放算法与策略](http://km.oa.com/files/photos/pictures/201708/1502160474_8_w1597_h1056.jpg)
+![回放算法与策略](images/method.jpg)
 
 
 # 3 使用详解
