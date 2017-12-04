@@ -105,3 +105,6 @@ step 4:玩游戏进行录制（轻适当放慢操作）
 step 1:拉起游戏
 step 2:设置好录制记录文件，在play_back.py中
 step 3:运行play_back.py，直接进行回放
+
+
+[录制回放示例代码](files/RecordPlay.zip)
